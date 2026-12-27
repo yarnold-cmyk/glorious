@@ -3230,7 +3230,7 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     else if(show&&f.attack?.link&&(pose==='attack'||pose==='kick')){if(peak)p=wardrobeComboFrame(f,pose);}
     else if(f.attack?.link&&pose==='attack'){if(peak)p=[2,hookContactColumn(f,f.def.id==='EROS'?1:0)];}
     else if(f.attack?.link&&pose==='kick'){if(peak)p=[2,f.def.id==='EROS'?2:3];}
-    if(!p)return false;const fr=geo.rows[p[0]][p[1]],ref=geo.refHeight,unit=uprightSpriteUnit(height,ref,fr,pose);
+    if(!p)return false;const fr=geo.rows[p[0]][p[1]],lowNative=['crouch','lowGuard','sweep'].includes(direction)&&!customKeys.has(key),ref=lowNative?lowKickNativeRef(geo,key):geo.refHeight,unit=lowNative?height/ref:uprightSpriteUnit(height,ref,fr,pose);
     const anchor=fr.footAnchor*.4+fr.coreAnchor*.6;
     renderCostumeFrame(im,key,fr,cosmeticColour(f),pose,ref,fr.sh-fr.softBottom,(fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit);
     return true;
@@ -3284,22 +3284,45 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     const reference=upright&&measured>0?Math.max(ref,measured/1.045):ref;
     return height/Math.max(1,reference);
   }
-  function drawOgunLowKick(f,armour,height,age){
-    if(f.def.id!=='OGUN'||f.attack?.name!=='sweep')return false;
-    const wardrobe=!armour&&activeWardrobe(f.def,f.palette);
-    if(wardrobe)return false; // SHOWTIME / AFTER DARK already have native low-kick frames.
-    const key=(armour?'SPRITE_ARMOUR_PILOT:':'SPRITE_SPORT_PILOT:')+'OGUN';
-    if(customKeys.has(key)||customKeys.has((armour?'SPRITE_ARMOUR:':'SPRITE_SPORT:')+'OGUN'))return false;
-    const sheet=getCleanSprite(key);if(!sheet)return false;
-    const geo=geometryFor(sheet,profileFor(key)),move=f.attack.move,elapsed=f.attack.elapsed??age;
+  const LOW_KICK_CALIBRATION={"SPRITE_SPORT_PILOT:BAEKHO":[0.5,-0.15,257.16],"SPRITE_ARMOUR_PILOT:BAEKHO":[0.5,3.6,262.43],"SPRITE_SPORT_PILOT:CHEONGRYONG":[0.5,2.24,256.6],"SPRITE_ARMOUR_PILOT:CHEONGRYONG":[0.5,7.28,268.41],"SPRITE_SPORT_PILOT:DOKKAEBI":[0.5,4.56,259.78],"SPRITE_ARMOUR_PILOT:DOKKAEBI":[0.5,6.56,260.11],"SPRITE_SPORT_PILOT:DUMANGAN":[0.5,8.63,271.37],"SPRITE_ARMOUR_PILOT:DUMANGAN":[0.5,0.33,285.35],"SPRITE_SPORT_PILOT:ERAWAN":[0.5,9.59,250.36],"SPRITE_ARMOUR_PILOT:ERAWAN":[0.5,2.24,265.44],"SPRITE_SPORT_PILOT:HACHIMAN":[0.5,4.4,250.99],"SPRITE_ARMOUR_PILOT:HACHIMAN":[0.5,2.4,267.91],"SPRITE_SPORT_PILOT:HAETAE":[0.5,5.36,249.15],"SPRITE_ARMOUR_PILOT:HAETAE":[0.5,5.84,228.98],"SPRITE_SPORT_PILOT:HANUMAN":[0.5,8,255.48],"SPRITE_ARMOUR_PILOT:HANUMAN":[0.5,5.6,256.29],"SPRITE_SPORT_PILOT:HOTEI":[0.5,10.31,276.72],"SPRITE_ARMOUR_PILOT:HOTEI":[0.5,2.24,263.79],"SPRITE_SPORT_PILOT:HYEONMU":[0.5,7.36,252.44],"SPRITE_ARMOUR_PILOT:HYEONMU":[0.5,6.8,234.96],"SPRITE_SPORT_PILOT:JUJAK":[0.5,7.76,263.54],"SPRITE_ARMOUR_PILOT:JUJAK":[0.5,3.92,248.87],"SPRITE_SPORT_PILOT:KRATING":[0.5,8.72,256.43],"SPRITE_ARMOUR_PILOT:KRATING":[0.5,2.88,276.71],"SPRITE_SPORT_PILOT:MALINGEE":[0.5,4.88,261.15],"SPRITE_ARMOUR_PILOT:MALINGEE":[0.5,5.36,263.62],"SPRITE_SPORT_PILOT:OGUN":[0.5,2.24,255.55],"SPRITE_ARMOUR_PILOT:OGUN":[0.5,3.84,279.36],"SPRITE_SPORT_PILOT:PAYAK":[0.5,5.84,261.55],"SPRITE_ARMOUR_PILOT:PAYAK":[0.5,4.4,251.56],"SPRITE_SPORT_PILOT:SILA":[0.5,1.04,256.51],"SPRITE_ARMOUR_PILOT:SILA":[0.5,3.36,254.27],"SPRITE_SPORT_PILOT:TALAGAN":[0.5,0.56,253.24],"SPRITE_ARMOUR_PILOT:TALAGAN":[0.5,5.36,295.1],"SPRITE_SPORT_PILOT:VAYU":[0.5,8.24,250.05],"SPRITE_ARMOUR_PILOT:VAYU":[0.5,6.08,234.89],"SPRITE_SPORT_PILOT:YAKSHA":[0.5,9.43,266.42],"SPRITE_ARMOUR_PILOT:YAKSHA":[0.5,4.32,259.07],"SPRITE_SPORT_PILOT:WHIRO":[0.5,10.31,259.14],"SPRITE_ARMOUR_PILOT:WHIRO":[0.5,10.31,262.49],"SPRITE_SPORT_PILOT:RAHU":[0.5,8.72,265.96],"SPRITE_ARMOUR_PILOT:RAHU":[0.5,8.95,253.25],"SPRITE_SPORT_PILOT:FALAK":[0.5,8.32,245.09],"SPRITE_ARMOUR_PILOT:FALAK":[0.5,8.24,243.51],"SPRITE_SPORT_PILOT:MICTLANTECUHTLI":[0.5,7.36,257.64],"SPRITE_ARMOUR_PILOT:MICTLANTECUHTLI":[0.5,6.96,238.42],"SPRITE_SPORT_EXTRA:EROS":301.61,"SPRITE_ARMOUR_EXTRA:EROS":292.73,"SPRITE_SPORT_EXTRA:CHAOS":301.45,"SPRITE_ARMOUR_EXTRA:CHAOS":306.3,"SPRITE_SPORT_EXTRA:BOREAL":324.57,"SPRITE_ARMOUR_EXTRA:BOREAL":300.34,"SPRITE_SPORT_EXTRA:SHANGO":317.72,"SPRITE_ARMOUR_EXTRA:SHANGO":299.42,"SPRITE_SPORT_EXTRA:ANANSI":306.25,"SPRITE_ARMOUR_EXTRA:ANANSI":291.13,"SPRITE_SPORT_EXTRA:DIONYSUS":330.15,"SPRITE_ARMOUR_EXTRA:DIONYSUS":294,"SPRITE_SPORT_EXTRA:FREYR":356.48,"SPRITE_ARMOUR_EXTRA:FREYR":285,"SPRITE_SHOWTIME_EXTRA:ANANSI":330.28,"SPRITE_AFTER_DARK_EXTRA:ANANSI":334.8,"SPRITE_SHOWTIME_EXTRA:BAEKHO":346.77,"SPRITE_AFTER_DARK_EXTRA:BAEKHO":354.57,"SPRITE_SHOWTIME_EXTRA:BOREAL":359.92,"SPRITE_AFTER_DARK_EXTRA:BOREAL":360.32,"SPRITE_SHOWTIME_EXTRA:CHAOS":318.46,"SPRITE_AFTER_DARK_EXTRA:CHAOS":348.78,"SPRITE_SHOWTIME_EXTRA:CHEONGRYONG":380.9,"SPRITE_AFTER_DARK_EXTRA:CHEONGRYONG":393.53,"SPRITE_SHOWTIME_EXTRA:DIONYSUS":311.3,"SPRITE_AFTER_DARK_EXTRA:DIONYSUS":305.26,"SPRITE_SHOWTIME_EXTRA:DOKKAEBI":380.43,"SPRITE_AFTER_DARK_EXTRA:DOKKAEBI":375.41,"SPRITE_SHOWTIME_EXTRA:DUMANGAN":351.32,"SPRITE_AFTER_DARK_EXTRA:DUMANGAN":375.68,"SPRITE_SHOWTIME_EXTRA:ERAWAN":316.13,"SPRITE_AFTER_DARK_EXTRA:ERAWAN":377.34,"SPRITE_SHOWTIME_EXTRA:EROS":372.6,"SPRITE_AFTER_DARK_EXTRA:EROS":387.5,"SPRITE_SHOWTIME_EXTRA:FALAK":383.33,"SPRITE_AFTER_DARK_EXTRA:FALAK":422.09,"SPRITE_SHOWTIME_EXTRA:FREYR":324.65,"SPRITE_AFTER_DARK_EXTRA:FREYR":303.15,"SPRITE_SHOWTIME_EXTRA:HACHIMAN":339.47,"SPRITE_AFTER_DARK_EXTRA:HACHIMAN":392.2,"SPRITE_SHOWTIME_EXTRA:HAETAE":349.28,"SPRITE_AFTER_DARK_EXTRA:HAETAE":357.91,"SPRITE_SHOWTIME_EXTRA:HANUMAN":387.07,"SPRITE_AFTER_DARK_EXTRA:HANUMAN":401.24,"SPRITE_SHOWTIME_EXTRA:HOTEI":352.89,"SPRITE_AFTER_DARK_EXTRA:HOTEI":374.56,"SPRITE_SHOWTIME_EXTRA:HYEONMU":359.76,"SPRITE_AFTER_DARK_EXTRA:HYEONMU":341.37,"SPRITE_SHOWTIME_EXTRA:JUJAK":346.8,"SPRITE_AFTER_DARK_EXTRA:JUJAK":393.86,"SPRITE_SHOWTIME_EXTRA:KRATING":375,"SPRITE_AFTER_DARK_EXTRA:KRATING":366.97,"SPRITE_SHOWTIME_EXTRA:MALINGEE":374.73,"SPRITE_AFTER_DARK_EXTRA:MALINGEE":353,"SPRITE_SHOWTIME_EXTRA:MICTLANTECUHTLI":371.43,"SPRITE_AFTER_DARK_EXTRA:MICTLANTECUHTLI":343.65,"SPRITE_SHOWTIME_EXTRA:OGUN":335.21,"SPRITE_AFTER_DARK_EXTRA:OGUN":325,"SPRITE_SHOWTIME_EXTRA:PAYAK":387.92,"SPRITE_AFTER_DARK_EXTRA:PAYAK":345.95,"SPRITE_SHOWTIME_EXTRA:RAHU":350.05,"SPRITE_AFTER_DARK_EXTRA:RAHU":323.39,"SPRITE_SHOWTIME_EXTRA:SHANGO":309.21,"SPRITE_AFTER_DARK_EXTRA:SHANGO":337.73,"SPRITE_SHOWTIME_EXTRA:SILA":375,"SPRITE_AFTER_DARK_EXTRA:SILA":372.67,"SPRITE_SHOWTIME_EXTRA:TALAGAN":388.86,"SPRITE_AFTER_DARK_EXTRA:TALAGAN":392.82,"SPRITE_SHOWTIME_EXTRA:VAYU":329.41,"SPRITE_AFTER_DARK_EXTRA:VAYU":347.11,"SPRITE_SHOWTIME_EXTRA:WHIRO":350,"SPRITE_AFTER_DARK_EXTRA:WHIRO":332.89,"SPRITE_SHOWTIME_EXTRA:YAKSHA":381.82,"SPRITE_AFTER_DARK_EXTRA:YAKSHA":345};
+  // Native low kick cells were drawn in a separate sheet. Calibrate their
+  // source scale against standing anatomy once, not each pose's silhouette.
+  function lowKickNativeRef(geo,key){
+    const row=geo.rows[0],frames=[row?.[0],row?.[3]].filter(Boolean);
+    return Math.max(geo.refHeight,LOW_KICK_CALIBRATION[key]||0,...frames.map(fr=>(fr.sh-fr.softBottom)/.76));
+  }
+  function drawStableLowKick(f,armour,height,age){
+    if(f.attack?.name!=='sweep')return false;
+    const id=f.def.id,wardrobe=!armour&&activeWardrobe(f.def,f.palette);
+    const root='SPRITE_'+(wardrobe||(armour?'ARMOUR':'SPORT')),key=root+'_PILOT:'+id,extra=root+'_EXTRA:'+id;
+    if(customKeys.has(root+':'+id)||customKeys.has(key)||customKeys.has(extra))return false;
+    const move=f.attack.move,elapsed=f.attack.elapsed??age;
     const peak=elapsed>=move.impact*.70&&elapsed<move.impact+(move.duration-move.impact)*.60;
-    const col=peak?1:elapsed<move.impact?0:2,fr=geo.rows[2]?.[col];
-    if(!fr)return false;
-    // One uniform physical scale from the standing source, independent of pose extent.
-    const ref=geo.refHeight,unit=height/ref,anchor=fr.footAnchor*.74+fr.coreAnchor*.26;
-    renderDirectionalFrame(sheet,key,fr,cosmeticColour(f),'kick',ref,fr.sh-fr.softBottom,
-      (fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit,f,'sweep',height,age,peak?1:0);
-    return true;
+    if(assetData[extra]){
+      const sheet=getCleanSprite(extra);
+      if(sheet){
+        const geo=geometryFor(sheet,profileFor(extra)),fr=geo.rows[0]?.[peak?3:0];
+        if(fr){
+          const ref=lowKickNativeRef(geo,extra),unit=height/ref,anchor=fr.footAnchor*.40+fr.coreAnchor*.60;
+          renderCostumeFrame(sheet,extra,fr,cosmeticColour(f),'kick',ref,fr.sh-fr.softBottom,
+            (fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit);
+          return true;
+        }
+      }
+    }
+    const sheet=getCleanSprite(key);if(!sheet)return false;
+    const geo=geometryFor(sheet,profileFor(key)),row=geo.rows[2],cal=LOW_KICK_CALIBRATION[key];
+    if(!row?.[1]||!row[3]||!Array.isArray(cal))return false;
+    // The original SPORT/ARMOUR sheets lack a true sweep picture. Prepare
+    // from the undistorted tucked pose, and lower the straight kick using
+    // a rigid rotation around the grounded foot. No mesh, skew or stretch.
+    const fr=row[peak?1:3],ref=Math.max(geo.refHeight,cal[2]/.90),unit=height/ref;
+    const anchor=peak?fr.footAnchor:fr.footAnchor*.55+fr.coreAnchor*.45;
+    ctx.save();
+    if(peak){ctx.translate(0,-cal[1]*unit);ctx.rotate(cal[0]);}
+    renderCostumeFrame(sheet,key,fr,cosmeticColour(f),'kick',ref,fr.sh-fr.softBottom,
+      (fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit);
+    ctx.restore();return true;
   }
   function drawOgunArmourVictory(f,height){
     if(f.def.id!=='OGUN'||!(f.armored||f.cosmeticArmour)||f.state!=='victory')return false;
@@ -3376,7 +3399,7 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     if(settings.flashEffects&&f.flashTimer>0)ctx.filter='brightness(1.35)';
     else if(!settings.reducedMotion&&cinematic&&graphics().detail>.5)ctx.filter='brightness('+(1+Math.sin(Math.min(1,cinematic.age/1.42)*Math.PI)*.13)+')';
     if(pose==='special'&&!showtime&&!REBUILT_DIVINE.has(id)&&drawWideSpecial(f,armour,targetHeight,age)){ctx.restore();return;}
-    if(drawOgunLowKick(f,armour,targetHeight,age)||drawOgunArmourVictory(f,targetHeight)){ctx.restore();return;}
+    if(drawStableLowKick(f,armour,targetHeight,age)||drawOgunArmourVictory(f,targetHeight)){ctx.restore();return;}
     if(drawNativeExtra(f,armour,targetHeight,pose,directional,age)){if(pose==='special')drawSeparatedDivine(f,armour,targetHeight,age);ctx.restore();return;}
     if(sheet){
       const geo=geometryFor(sheet,profile);

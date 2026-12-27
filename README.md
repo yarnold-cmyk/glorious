@@ -1,5 +1,5 @@
 GLORIOUS — International Battle Tournament
-10.1.1 OGUN HOTFIX — PRIVATE RELEASE CANDIDATE 58
+10.1.2 ROSTER-WIDE LOW KICK HOTFIX — PRIVATE RELEASE CANDIDATE 59
 Created and directed by Matthew Yarnold / The Final Minutes
 
 PRIVATE PLAYTEST — NOT APPROVED FOR PUBLIC RELEASE.
@@ -21,4 +21,6 @@ PLAYER GUIDE includes illustrations from prior editions marked as such.
 
 See OPTIMISATION-REPORT.json for RC57 optimisation results.
 See OGUN-HOTFIX-REPORT.json for RC58: corrected low kick, complete armour victory staff, slightly reduced in-game height. All media and assets unchanged.
-SHA256SUMS.txt validates every packaged file except itself.
+See LOW-KICK-HOTFIX-REPORT.json for the roster-wide correction. The update retains the OGUN staff fix and height adjustment.
+SHA256SUMS.txt validates the full installed edition, not just the overlay.
+INSTALL PATCH: Back up your 10.1 or 10.1.1 edition and merge the contents of this ZIP at the root of the existing edition folder, replacing files when prompted. Do not delete Assets or other existing files. Do not use with earlier releases. For the web version, commit all patch files; wait for the GitHub Pages deployment and reload the game. The shell cache version is updated automatically.

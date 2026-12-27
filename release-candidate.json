@@ -1,5 +1,5 @@
 {
-  "edition": "10.1.1 private RC58 — OGUN animation hotfix",
+  "edition": "10.1.2 private RC59 \u2014 roster-wide low kick hotfix",
   "status": "Private playtest; no public deployment or physical-device signoff.",
   "fighters": 30,
   "locked_bosses_initially": 4,
@@ -240,7 +240,7 @@
     "publish_status": "Not published; awaiting physical device playtest"
   },
   "optimisation_qa": {
-    "release": "10.1 private RC57 — Optimised Edition",
+    "release": "10.1 private RC57 \u2014 Optimised Edition",
     "status": "Private test candidate; no public deployment or physical-device signoff.",
     "roster": 30,
     "arena_count": 41,
@@ -310,7 +310,7 @@
     }
   },
   "ogun_hotfix_qa": {
-    "release": "10.1.1 private RC58 — OGUN animation hotfix",
+    "release": "10.1.1 private RC58 \u2014 OGUN animation hotfix",
     "based_on": "10.1 private RC57",
     "changes": {
       "ogun_nominal_visual_height_before": 392,
@@ -417,6 +417,347 @@
     },
     "manual_device_playtest": false,
     "assets_byte_identical_to_RC57": true,
+    "public_deployment": false
+  },
+  "low_kick_hotfix_qa": {
+    "release": "10.1.2 private RC59 \u2014 roster-wide low kick hotfix",
+    "based_on": "10.1.1 private RC58; cumulative overlay applies to 10.1 or 10.1.1",
+    "fixes": [
+      "All 30 stock fighters use stable dedicated low-kick scale by costume; native low-kick sheets calibrated against the standing artwork with a bounded crouched silhouette.",
+      "Legacy SPORT and ARMOUR variant lacking an authored sweep uses the original straight-kick image rigidly rotated around its measured planted foot. Preparation/recovery use original tucked pose. No per-strip deformation or vertical scaling.",
+      "OGUN AFTER DARK has separately calibrated native reference 325 (prior 241); OGUN SPORT uses unwarped straight contact artwork.",
+      "Both facing directions and graphics modes use the same correction; all prior OGUN height and armour victory staff updates retained."
+    ],
+    "new_assets": 0,
+    "custom_assets_policy": "Existing custom sprite paths unchanged.",
+    "gameplay_timing_damage_collision_unchanged": true,
+    "tests": {
+      "web": {
+        "rendered": 3360,
+        "pxChecks": 960,
+        "routeCount": 2400,
+        "fighters": 30,
+        "costume_routes": 240,
+        "max_contact_to_idle_ratio": 0.924,
+        "OGUN": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 386,
+            "sweep_px": 247
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 378,
+            "sweep_px": 240
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 457,
+            "sweep_px": 410
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 457,
+            "sweep_px": 410
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 457,
+            "sweep_px": 410
+          }
+        ],
+        "VAYU": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 375,
+            "sweep_px": 222
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 374,
+            "sweep_px": 206
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 424,
+            "sweep_px": 389
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 424,
+            "sweep_px": 389
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 424,
+            "sweep_px": 389
+          }
+        ]
+      },
+      "offline": {
+        "rendered": 3360,
+        "pxChecks": 960,
+        "routeCount": 2400,
+        "fighters": 30,
+        "costume_routes": 240,
+        "max_contact_to_idle_ratio": 0.924,
+        "OGUN": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 376,
+            "sweep_px": 339
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 386,
+            "sweep_px": 247
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 378,
+            "sweep_px": 240
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 457,
+            "sweep_px": 410
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 457,
+            "sweep_px": 410
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 457,
+            "sweep_px": 410
+          }
+        ],
+        "VAYU": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 349,
+            "sweep_px": 319
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 375,
+            "sweep_px": 222
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 374,
+            "sweep_px": 206
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 424,
+            "sweep_px": 389
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 424,
+            "sweep_px": 389
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 424,
+            "sweep_px": 389
+          }
+        ]
+      },
+      "mobile": {
+        "rendered": 672,
+        "pxChecks": 288,
+        "routeCount": 480,
+        "fighters": 6,
+        "costume_routes": 48,
+        "max_contact_to_idle_ratio": 0.918,
+        "OGUN": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 375,
+            "sweep_px": 337.5
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 375,
+            "sweep_px": 337.5
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 375,
+            "sweep_px": 337.5
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 385.5,
+            "sweep_px": 246
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 378,
+            "sweep_px": 240
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 453,
+            "sweep_px": 409.5
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 453,
+            "sweep_px": 409.5
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 453,
+            "sweep_px": 409.5
+          }
+        ],
+        "VAYU": [
+          {
+            "armour": false,
+            "palette": 0,
+            "standing_px": 348,
+            "sweep_px": 318
+          },
+          {
+            "armour": false,
+            "palette": 1,
+            "standing_px": 348,
+            "sweep_px": 318
+          },
+          {
+            "armour": false,
+            "palette": 2,
+            "standing_px": 348,
+            "sweep_px": 318
+          },
+          {
+            "armour": false,
+            "palette": 3,
+            "standing_px": 375,
+            "sweep_px": 222
+          },
+          {
+            "armour": false,
+            "palette": 4,
+            "standing_px": 373.5,
+            "sweep_px": 205.5
+          },
+          {
+            "armour": true,
+            "palette": 0,
+            "standing_px": 423,
+            "sweep_px": 388.5
+          },
+          {
+            "armour": true,
+            "palette": 1,
+            "standing_px": 423,
+            "sweep_px": 388.5
+          },
+          {
+            "armour": true,
+            "palette": 2,
+            "standing_px": 423,
+            "sweep_px": 388.5
+          }
+        ]
+      }
+    },
+    "actual_device_playtest": false,
     "public_deployment": false
   }
 }
