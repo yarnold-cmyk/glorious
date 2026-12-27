@@ -38,7 +38,7 @@
     { id: 'JUJAK',       name: 'JUJAK',       color: '#f97316', pwr: 83, spd: 94, special: 'VERMILION PHOENIX',      homeStage: 'JUJAK' },
     { id: 'KRATING',     name: 'KRATING',     color: '#b45309', pwr: 94, spd: 74, special: 'GAUR HORN CHARGE',       homeStage: 'KRATING' },
     { id: 'MALINGEE',    name: 'MALINGEE',    color: '#c084fc', pwr: 79, spd: 91, special: 'SPIRIT WHIP BARRAGE',    homeStage: 'AUSSIE BUSH' },
-    { id: 'OGUN',        name: 'OGUN',        color: '#94a3b8', pwr: 93, spd: 76, special: 'IRON FORGE CLEAVER',     homeStage: 'DESERT OASIS' },
+    { id: 'OGUN',        name: 'OGUN',        color: '#94a3b8', pwr: 93, spd: 76, special: 'IRON FORGE CLEAVER',     homeStage: 'DESERT OASIS', visualHeight:380 },
     { id: 'PAYAK',       name: 'PAYAK',       color: '#eab308', pwr: 88, spd: 89, special: 'MUAY TIGER KNEE',        homeStage: 'BANGKOK STREET' },
     { id: 'SILA',        name: 'SILA',        color: '#78716c', pwr: 96, spd: 64, special: 'STONE MONOLITH CRUSH',   homeStage: 'SILA' },
     { id: 'TALAGAN',     name: 'TALAGAN',     color: '#0ea5e9', pwr: 88, spd: 87, special: 'RISING TIDE TRIDENT',    homeStage: 'TALAGAN' },
@@ -1068,13 +1068,13 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     if(directionalCrouchCache.size>=8)directionalCrouchCache.delete(directionalCrouchCache.keys().next().value);
     directionalCrouchCache.set(key,{source,canvas});return canvas;
   }
-  function renderDirectionalFrame(sheet,key,fr,variant,kind,ref,ground,x,y,w,h,f,direction,height,age){
+  function renderDirectionalFrame(sheet,key,fr,variant,kind,ref,ground,x,y,w,h,f,direction,height,age,contactOverride=null){
     if(!['lowPunch','sweep','airPunch','airKick','uppercut','crouch','lowGuard','airGuard'].includes(direction))
       return renderCostumeFrame(sheet,key,fr,variant,kind,ref,ground,x,y,w,h);
     const tint=tintedFrame(sheet,key,fr,variant,kind,ref,ground),source=tint||sheet,sx=tint?0:fr.sx,sy=tint?0:fr.sy;
     const sw=fr.sw,sh=fr.sh;
     const elapsed=f.attack?.elapsed??age,move=f.attack?.move,progress=move?Math.min(1,elapsed/move.duration):0;
-    const contact=move?Math.max(0,1-Math.abs(elapsed-move.impact)/Math.max(.085,move.impact*.8)):0;
+    const contact=contactOverride??(move?Math.max(0,1-Math.abs(elapsed-move.impact)/Math.max(.085,move.impact*.8)):0);
     // Compact authentic jumping pose doubles as a crouched stance, grounded
     // at the lower of the bent legs. This avoids squashing the head/body.
     if(direction==='crouch'||direction==='lowGuard'||direction==='airGuard'){
@@ -1141,7 +1141,7 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
       const og=o.getContext('2d');og.clearRect(0,0,o.width,o.height);
       const center=fr.coreAnchor!=null?(fr.coreAnchor-fr.sx):sw*.43;
       const start=pad+center+sw*(rise?.09:.14),span=Math.max(1,sw*(rise?.35:.44));
-      const cols=Math.max(2,Math.ceil(c.width/42));
+      const cols=contactOverride!==null&&sweep?2:Math.max(2,Math.ceil(c.width/42));
       for(let i=0;i<c.width;i+=cols){
         const j=Math.min(c.width,i+cols),t=Math.max(0,Math.min(1,((i+j)*.5-start)/span)),drop=sh*(rise?-.25:.30)*contact*t*t*(3-2*t);
         // The shift tapers into the planted foot area so the floor is stable.
@@ -3284,6 +3284,50 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     const reference=upright&&measured>0?Math.max(ref,measured/1.045):ref;
     return height/Math.max(1,reference);
   }
+  function drawOgunLowKick(f,armour,height,age){
+    if(f.def.id!=='OGUN'||f.attack?.name!=='sweep')return false;
+    const wardrobe=!armour&&activeWardrobe(f.def,f.palette);
+    if(wardrobe)return false; // SHOWTIME / AFTER DARK already have native low-kick frames.
+    const key=(armour?'SPRITE_ARMOUR_PILOT:':'SPRITE_SPORT_PILOT:')+'OGUN';
+    if(customKeys.has(key)||customKeys.has((armour?'SPRITE_ARMOUR:':'SPRITE_SPORT:')+'OGUN'))return false;
+    const sheet=getCleanSprite(key);if(!sheet)return false;
+    const geo=geometryFor(sheet,profileFor(key)),move=f.attack.move,elapsed=f.attack.elapsed??age;
+    const peak=elapsed>=move.impact*.70&&elapsed<move.impact+(move.duration-move.impact)*.60;
+    const col=peak?1:elapsed<move.impact?0:2,fr=geo.rows[2]?.[col];
+    if(!fr)return false;
+    // One uniform physical scale from the standing source, independent of pose extent.
+    const ref=geo.refHeight,unit=height/ref,anchor=fr.footAnchor*.74+fr.coreAnchor*.26;
+    renderDirectionalFrame(sheet,key,fr,cosmeticColour(f),'kick',ref,fr.sh-fr.softBottom,
+      (fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit,f,'sweep',height,age,peak?1:0);
+    return true;
+  }
+  function drawOgunArmourVictory(f,height){
+    if(f.def.id!=='OGUN'||!(f.armored||f.cosmeticArmour)||f.state!=='victory')return false;
+    const key='SPRITE_ARMOUR_PILOT:OGUN',special='SPRITE_ARMOUR_SPECIAL_PILOT:OGUN';
+    if([key,special,'SPRITE_ARMOUR:OGUN','SPRITE_ARMOUR_RESULT_PILOT:OGUN','SPRITE_ARMOUR_FLUID_RESULT:OGUN'].some(k=>customKeys.has(k)))return false;
+    const sheet=getCleanSprite(key);if(!sheet)return false;
+    // The final celebration in the old magic sheet touches the top row boundary.
+    // Use the original base-sheet raised staff, whose unicorn tip and glow are wholly present.
+    // Widen the crop to include all transparent safety margins; never enlarge the character to fill it.
+    const geo=geometryFor(sheet,profileFor(key)),time=f.victoryTime||0;
+    let source=sheet,sourceKey=key,ref=geo.refHeight,fr;
+    if(time<.16)fr=geo.rows[1][0];
+    else if(time<.43){
+      const mid=getCleanSprite(special);
+      if(mid){const g=geometryFor(mid,profileFor(special));source=mid;sourceKey=special;ref=g.refHeight;fr=g.rows[3][1];}
+      else fr=geo.rows[1][0];
+    }else{
+      const native=geo.rows[3][3];
+      // Original image is a 1254 square (4x4). This cell has a clear gap above the wand.
+      if(sheet.width===1254&&sheet.height===1254)fr={...native,sx:941,sy:935,sw:313,sh:319,softBottom:1254-(native.sy+native.sh-native.softBottom)};
+      else fr=native;
+    }
+    if(!fr)return false;
+    const unit=height/ref,anchor=fr.footAnchor*.65+fr.coreAnchor*.35;
+    renderCostumeFrame(source,sourceKey,fr,cosmeticColour(f),'victory',ref,fr.sh-fr.softBottom,
+      (fr.sx-anchor)*unit,-(fr.sh-fr.softBottom)*unit,fr.sw*unit,fr.sh*unit);
+    return true;
+  }
   function drawFighter(f) {
     const id=f.def.id,armourKey='SPRITE_ARMOUR:'+id,sportKey='SPRITE_SPORT:'+id;
     const armour=f.armored||f.cosmeticArmour,original=armour?armourKey:sportKey;
@@ -3332,6 +3376,7 @@ function restoreEffectTranslucency(raw,d,w,h,key,K){
     if(settings.flashEffects&&f.flashTimer>0)ctx.filter='brightness(1.35)';
     else if(!settings.reducedMotion&&cinematic&&graphics().detail>.5)ctx.filter='brightness('+(1+Math.sin(Math.min(1,cinematic.age/1.42)*Math.PI)*.13)+')';
     if(pose==='special'&&!showtime&&!REBUILT_DIVINE.has(id)&&drawWideSpecial(f,armour,targetHeight,age)){ctx.restore();return;}
+    if(drawOgunLowKick(f,armour,targetHeight,age)||drawOgunArmourVictory(f,targetHeight)){ctx.restore();return;}
     if(drawNativeExtra(f,armour,targetHeight,pose,directional,age)){if(pose==='special')drawSeparatedDivine(f,armour,targetHeight,age);ctx.restore();return;}
     if(sheet){
       const geo=geometryFor(sheet,profile);

@@ -1,5 +1,5 @@
 GLORIOUS — International Battle Tournament
-10.1 OPTIMISED EDITION — PRIVATE RELEASE CANDIDATE 57
+10.1.1 OGUN HOTFIX — PRIVATE RELEASE CANDIDATE 58
 Created and directed by Matthew Yarnold / The Final Minutes
 
 PRIVATE PLAYTEST — NOT APPROVED FOR PUBLIC RELEASE.
@@ -19,5 +19,6 @@ DESKTOP: extract the entire desktop package. Keep Assets and Source alongside GL
 Open GLORIOUS.html in a modern browser. No installer or external music files required.
 PLAYER GUIDE includes illustrations from prior editions marked as such.
 
-See OPTIMISATION-REPORT.json for measured asset sizes and test results.
+See OPTIMISATION-REPORT.json for RC57 optimisation results.
+See OGUN-HOTFIX-REPORT.json for RC58: corrected low kick, complete armour victory staff, slightly reduced in-game height. All media and assets unchanged.
 SHA256SUMS.txt validates every packaged file except itself.

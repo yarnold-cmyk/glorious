@@ -1,0 +1,110 @@
+{
+  "release": "10.1.1 private RC58 — OGUN animation hotfix",
+  "based_on": "10.1 private RC57",
+  "changes": {
+    "ogun_nominal_visual_height_before": 392,
+    "ogun_nominal_visual_height_after": 380,
+    "ogun_biography_cm": 200,
+    "armour_multiplier": 1.2,
+    "sweep": "Native pilot row 2 at fixed uniform standing reference, smooth 2px limb mesh during contact. Wardrobe extra frames retained.",
+    "armour_victory": "Two preparatory phases plus existing complete raised staff from base sheet; padded source cell [941,935,313,319]."
+  },
+  "victory_source_alpha_bounds_inside_cell": [
+    34,
+    5,
+    246,
+    314
+  ],
+  "victory_cell_dimensions": [
+    313,
+    319
+  ],
+  "automated_canvas_pose_paths": {
+    "web": 880,
+    "mobile": 880,
+    "offline": 880
+  },
+  "sample_rendered_silhouette_heights_canvas_px": {
+    "web": [
+      {
+        "armour": false,
+        "idle_height": 376,
+        "sweep_heights": [
+          297,
+          297,
+          275,
+          275,
+          300,
+          300
+        ]
+      },
+      {
+        "armour": true,
+        "idle_height": 457,
+        "sweep_heights": [
+          355,
+          355,
+          329,
+          329,
+          361,
+          361
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "armour": false,
+        "idle_height": 375,
+        "sweep_heights": [
+          297,
+          297,
+          274.5,
+          274.5,
+          300,
+          300
+        ]
+      },
+      {
+        "armour": true,
+        "idle_height": 454.5,
+        "sweep_heights": [
+          355.5,
+          355.5,
+          328.5,
+          328.5,
+          360,
+          360
+        ]
+      }
+    ],
+    "offline": [
+      {
+        "armour": false,
+        "idle_height": 376,
+        "sweep_heights": [
+          297,
+          297,
+          275,
+          275,
+          300,
+          300
+        ]
+      },
+      {
+        "armour": true,
+        "idle_height": 457,
+        "sweep_heights": [
+          355,
+          355,
+          329,
+          329,
+          361,
+          361
+        ]
+      }
+    ]
+  },
+  "manual_device_playtest": false,
+  "assets_byte_identical_to_RC57": true,
+  "public_deployment": false
+}
