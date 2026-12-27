@@ -1,0 +1,70 @@
+{
+  "release": "10.1 private RC57 — Optimised Edition",
+  "status": "Private test candidate; no public deployment or physical-device signoff.",
+  "roster": 30,
+  "arena_count": 41,
+  "arena_videos": 28,
+  "video_ambience_sources": 28,
+  "recorded_audio_cues": 403,
+  "all_sprite_assets_byte_identical": 467,
+  "geometry_cells": 6460,
+  "geometry_sheets": 421,
+  "asset_bytes_before": {
+    "web": 470400613,
+    "desktop": 571682097
+  },
+  "asset_bytes_after": {
+    "web": 426827321,
+    "desktop": 517065502
+  },
+  "removed_web_asset_files": 170,
+  "removed_unneeded_banks": 115,
+  "pruned_bank_entries": 161,
+  "legacy_card_aliases_to_approved_clean_art": 51,
+  "excluded_stage_ids": [
+    "BACKSTAGE",
+    "CAR PARK",
+    "COILLISION",
+    "DANGER ZONE"
+  ],
+  "original_assets_preserved_in_rc56": true,
+  "lossless_compression": {
+    "tested": 228,
+    "accepted": 0,
+    "policy": "Require exact decoded pixel and metadata equality, and meaningful savings. All existing sprite bytes retained."
+  },
+  "runtime": {
+    "desktop_arena_thumbnails": 41,
+    "estimated_largest_18_arena_full_rgba_bytes": 145297216,
+    "estimated_largest_18_thumb_rgba_bytes": 6158592,
+    "image_loading_concurrency_phone": 4,
+    "image_loading_concurrency_desktop": 6,
+    "tint_cache_limit_phone_pixels": 8000000,
+    "tint_cache_limit_desktop_pixels": 12000000,
+    "optional_vs_warm_limit_phone_pixels": 1800000,
+    "optional_vs_warm_limit_desktop_pixels": 3200000,
+    "fixture_prewarms_phone": 31,
+    "fixture_prewarms_desktop": 45,
+    "text_measure_cache_entries_each": 512,
+    "ogun_ultimate_bank_name_fixed": true
+  },
+  "qa": {
+    "canvas_fixtures": [
+      "desktop-web",
+      "mobile-viewport",
+      "offline-desktop"
+    ],
+    "portrait_routes": 180,
+    "legacy_divine_routes": 270,
+    "newcomer_divine_routes_web": 126,
+    "newcomer_divine_routes_desktop": 126,
+    "newcomer_cinematic_routes": 42,
+    "armour_transform_routes": 150,
+    "ogun_pose_combinations": 120,
+    "arena_shuffle_cycles": 6,
+    "actual_device_performance_tested": false,
+    "browser_gamepad_and_touch_tested_on_actual_devices": false,
+    "hash_and_index_validation": "PASS",
+    "all_approved_video_music_voice_media_byte_identical": true
+  }
+}

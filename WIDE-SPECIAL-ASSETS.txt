@@ -1,0 +1,2 @@
+GLORIOUS 6.6.1 Divine Effects
+Each fighter has an independently generated luminous effect texture (DIVINE_FX:<ID>) with black backing and empty margins. The renderer uses screen blend, motion envelopes and native aspect ratio instead of cropping effects to the old combined body/FX sprite cells. Black becomes visually transparent on arenas. User-imported optional wide frame atlases still use the existing packed-wide-special-data contract. The pre-existing character art is retained for the established 23 fighters.

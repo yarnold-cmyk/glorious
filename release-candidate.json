@@ -1,0 +1,312 @@
+{
+  "edition": "10.1 private RC57 — Optimised Edition",
+  "status": "Private test candidate; no public deployment or physical-device signoff.",
+  "fighters": 30,
+  "locked_bosses_initially": 4,
+  "selectable_base_fighters": 26,
+  "wardrobe_sets": 60,
+  "divine_effects": 30,
+  "web_index_entries": 838,
+  "desktop_index_entries": 841,
+  "desktop_inline_art": 38,
+  "geometry_entries": 421,
+  "recorded_audio_cues": 403,
+  "music_tracks": 18,
+  "arena_video_sources": 28,
+  "character_voice_slots_present": 330,
+  "character_voice_slots_missing": 0,
+  "physical_device_tested": false,
+  "artist_signoff_complete": false,
+  "voice_signoff_complete": false,
+  "main_entry": {
+    "web": "index.html",
+    "desktop": "GLORIOUS.html"
+  },
+  "arena_video_light_renditions": 28,
+  "voice_routing_tests_passed": true,
+  "new_voice_assets_signal_checked": true,
+  "title_video": true,
+  "video_ambient_sources": 28,
+  "sport_portraits": 30,
+  "portrait_thumbnails": 30,
+  "locomotion_height_max_ratio": 1.045,
+  "approved_face_revisions": [
+    "BAEKHO",
+    "JUJAK"
+  ],
+  "combat_sprite_changes": false,
+  "updated_costume_portraits": 120,
+  "alternate_sport_portraits_complete": [
+    "ANANSI",
+    "BAEKHO",
+    "BOREAL",
+    "CHAOS",
+    "CHEONGRYONG",
+    "DIONYSUS",
+    "DOKKAEBI",
+    "DUMANGAN",
+    "ERAWAN",
+    "EROS",
+    "FALAK",
+    "FREYR",
+    "HACHIMAN",
+    "HAETAE",
+    "HANUMAN",
+    "HOTEI",
+    "HYEONMU",
+    "JUJAK",
+    "KRATING",
+    "MALINGEE",
+    "MICTLANTECUHTLI",
+    "OGUN",
+    "PAYAK",
+    "RAHU",
+    "SHANGO",
+    "SILA",
+    "TALAGAN",
+    "VAYU",
+    "WHIRO",
+    "YAKSHA"
+  ],
+  "after_dark_revision_pending": [],
+  "after_dark_updated": [
+    "ANANSI",
+    "BAEKHO",
+    "BOREAL",
+    "CHAOS",
+    "CHEONGRYONG",
+    "DIONYSUS",
+    "DOKKAEBI",
+    "DUMANGAN",
+    "ERAWAN",
+    "EROS",
+    "FALAK",
+    "FREYR",
+    "HACHIMAN",
+    "HAETAE",
+    "HANUMAN",
+    "HOTEI",
+    "HYEONMU",
+    "JUJAK",
+    "KRATING",
+    "MALINGEE",
+    "MICTLANTECUHTLI",
+    "OGUN",
+    "PAYAK",
+    "RAHU",
+    "SHANGO",
+    "SILA",
+    "TALAGAN",
+    "VAYU",
+    "WHIRO",
+    "YAKSHA"
+  ],
+  "after_dark_scenic_approved": [
+    "BAEKHO",
+    "JUJAK",
+    "OGUN"
+  ],
+  "scenic_wardrobe_sets": [
+    "ANANSI",
+    "BAEKHO",
+    "BOREAL",
+    "CHAOS",
+    "CHEONGRYONG",
+    "DIONYSUS",
+    "DOKKAEBI",
+    "DUMANGAN",
+    "ERAWAN",
+    "EROS",
+    "FALAK",
+    "FREYR",
+    "HACHIMAN",
+    "HAETAE",
+    "HANUMAN",
+    "HOTEI",
+    "HYEONMU",
+    "JUJAK",
+    "KRATING",
+    "MALINGEE",
+    "MICTLANTECUHTLI",
+    "OGUN",
+    "PAYAK",
+    "RAHU",
+    "SHANGO",
+    "SILA",
+    "TALAGAN",
+    "VAYU",
+    "WHIRO",
+    "YAKSHA"
+  ],
+  "updated_thumbnail_keys": 2,
+  "portrait_bank_keys_updated": 122,
+  "approved_new_armour_originals_retained": [
+    "ANANSI",
+    "BOREAL",
+    "CHAOS",
+    "DIONYSUS",
+    "EROS",
+    "FREYR",
+    "SHANGO"
+  ],
+  "corrected_portrait_identities": [
+    "FALAK",
+    "HOTEI"
+  ],
+  "armour_alt_portrait_policy": "Clean ARMOUR artwork retained; alternative SPORT colourways use dedicated cards and a revised live garment recolour algorithm.",
+  "portrait_qa": {
+    "all_30_fighter_select_and_vs_routes": "PASS",
+    "both_players_cycle_all_five_outfits": "PASS",
+    "armour_override": "PASS",
+    "122_new_assets_decoded_and_sized": "PASS",
+    "web_desktop_portrait_bytes_match": "PASS",
+    "combat_media_index_unchanged": "PASS",
+    "package_checksums": "PASS",
+    "browser_smoke_test": "NOT RUN - missing local Chromium executable",
+    "device_playtest": "PENDING"
+  },
+  "prior_candidate_qa_fixtures_passed": [
+    "mobile",
+    "desktop-web",
+    "offline-desktop"
+  ],
+  "combat_render_pipeline_changes": true,
+  "qa_fixtures_passed": [
+    "desktop-web",
+    "mobile-viewport",
+    "offline-desktop"
+  ],
+  "integrated_qa": {
+    "release": "10.0 private RC56",
+    "qa_fixtures_passed": [
+      "desktop-web",
+      "mobile-viewport",
+      "offline-desktop"
+    ],
+    "physical_device_tested": false,
+    "browser_smoke_test": "Not run: no local browser executable",
+    "portraits": {
+      "full_artwork_aspect_routes": 180,
+      "fighters": 30,
+      "costume_choices_per_fighter": 5,
+      "armour_portrait_per_fighter": 1
+    },
+    "geometry": {
+      "cells": 6460,
+      "sheets": 421,
+      "oversize": 177,
+      "max": 1.210171568627451,
+      "postMax": 1.0450000000000002
+    },
+    "ogun_pose_combinations": 120,
+    "divine": {
+      "reworked_fighters": 15,
+      "new_rgba_effect_cells": 16,
+      "render_paths_tested": 270,
+      "legacy_body_art_retained": true
+    },
+    "colourway": {
+      "sampled_frames_and_palettes": 480,
+      "alpha_preserved": true,
+      "no_change_samples": 0,
+      "visual_verification": "Six fighter sample comparisons; all-frame fabric coverage awaits playtest"
+    },
+    "arena": {
+      "video_sources": 28,
+      "non_looping_title": true,
+      "unchanged_full_light_files_checked": 116,
+      "video_ambient_sources": 28,
+      "retained_arena_count": 41,
+      "shuffle_cycles_tested": 6,
+      "excluded_arenas": [
+        "BACKSTAGE",
+        "CAR PARK",
+        "COILLISION",
+        "DANGER ZONE"
+      ]
+    },
+    "audio": {
+      "cue_count": 403,
+      "mock_dispatch_verified": [
+        "both match names",
+        "versus",
+        "metallic collision",
+        "CPU hit reaction"
+      ],
+      "physical_listening_test": false
+    },
+    "armour_transformation_render_calls": 150,
+    "armour_nominal_multiplier": 1.2,
+    "publish_status": "Not published; awaiting physical device playtest"
+  },
+  "optimisation_qa": {
+    "release": "10.1 private RC57 — Optimised Edition",
+    "status": "Private test candidate; no public deployment or physical-device signoff.",
+    "roster": 30,
+    "arena_count": 41,
+    "arena_videos": 28,
+    "video_ambience_sources": 28,
+    "recorded_audio_cues": 403,
+    "all_sprite_assets_byte_identical": 467,
+    "geometry_cells": 6460,
+    "geometry_sheets": 421,
+    "asset_bytes_before": {
+      "web": 470400613,
+      "desktop": 571682097
+    },
+    "asset_bytes_after": {
+      "web": 426827321,
+      "desktop": 517065502
+    },
+    "removed_web_asset_files": 170,
+    "removed_unneeded_banks": 115,
+    "pruned_bank_entries": 161,
+    "legacy_card_aliases_to_approved_clean_art": 51,
+    "excluded_stage_ids": [
+      "BACKSTAGE",
+      "CAR PARK",
+      "COILLISION",
+      "DANGER ZONE"
+    ],
+    "original_assets_preserved_in_rc56": true,
+    "lossless_compression": {
+      "tested": 228,
+      "accepted": 0,
+      "policy": "Require exact decoded pixel and metadata equality, and meaningful savings. All existing sprite bytes retained."
+    },
+    "runtime": {
+      "desktop_arena_thumbnails": 41,
+      "estimated_largest_18_arena_full_rgba_bytes": 145297216,
+      "estimated_largest_18_thumb_rgba_bytes": 6158592,
+      "image_loading_concurrency_phone": 4,
+      "image_loading_concurrency_desktop": 6,
+      "tint_cache_limit_phone_pixels": 8000000,
+      "tint_cache_limit_desktop_pixels": 12000000,
+      "optional_vs_warm_limit_phone_pixels": 1800000,
+      "optional_vs_warm_limit_desktop_pixels": 3200000,
+      "fixture_prewarms_phone": 31,
+      "fixture_prewarms_desktop": 45,
+      "text_measure_cache_entries_each": 512,
+      "ogun_ultimate_bank_name_fixed": true
+    },
+    "qa": {
+      "canvas_fixtures": [
+        "desktop-web",
+        "mobile-viewport",
+        "offline-desktop"
+      ],
+      "portrait_routes": 180,
+      "legacy_divine_routes": 270,
+      "newcomer_divine_routes_web": 126,
+      "newcomer_divine_routes_desktop": 126,
+      "newcomer_cinematic_routes": 42,
+      "armour_transform_routes": 150,
+      "ogun_pose_combinations": 120,
+      "arena_shuffle_cycles": 6,
+      "actual_device_performance_tested": false,
+      "browser_gamepad_and_touch_tested_on_actual_devices": false,
+      "hash_and_index_validation": "PASS",
+      "all_approved_video_music_voice_media_byte_identical": true
+    }
+  }
+}
